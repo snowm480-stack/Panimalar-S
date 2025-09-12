@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portfolio</title>
+
+  <!-- Devicon for Skill Logos -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+  <!-- Google Font Flamenco -->
+  <link href="https://fonts.googleapis.com/css2?family=Flamenco&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 🎇 Animated Gradient Background */
+    body {
+      background: linear-gradient(-45deg, #6a11cb, #2575fc, #ff6ec4, #ffb6c1);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      position: relative;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* 🎇 Canvas Particle Layer */
+    #particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    header {
+      background: rgba(34, 34, 34, 0.8);
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 10px;
+    }
+
+    header h1 { font-size: 20px; font-weight: bold; white-space: nowrap; }
+
+    /* ✅ Fix nav scroll issue */
+    nav {
+      overflow-x: auto;   /* only left-right scroll */
+      overflow-y: hidden; /* prevent up-down scroll */
+      white-space: nowrap;
+      flex-grow: 1;
+      scroll-behavior: smooth;
+    }
+    nav ul { display: inline-flex; gap: 20px; list-style: none; padding: 0; margin: 0; min-width: max-content; }
+    nav ul li a { color: white; text-decoration: none; font-weight: 500; padding: 5px 10px; transition: 0.3s; }
+    nav ul li a.active { color: #FF69B4; font-weight: bold; border-bottom: 2px solid #FF69B4; }
+
+    /* ✅ Medium slim scrollbar only for horizontal nav */
+    nav::-webkit-scrollbar { height: 6px; }
+    nav::-webkit-scrollbar-track { background: transparent; }
+    nav::-webkit-scrollbar-thumb { background: #FF69B4; border-radius: 10px; }
+
+    section {
+      flex: 1;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      flex-direction: column;
+      height: calc(100% - 120px);
+      opacity: 0;
+      transition: opacity 0.6s ease-in-out;
+    }
+
+    section.active { display: flex; opacity: 1; }
+
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(25px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    section * { opacity: 0; transform: translateY(25px); }
+    section.active * { animation: fadeSlideUp 0.8s ease forwards; }
+    section.active *:nth-child(1) { animation-delay: 0.1s; }
+    section.active *:nth-child(2) { animation-delay: 0.2s; }
+    section.active *:nth-child(3) { animation-delay: 0.3s; }
+
+    section h2 {
+      margin-bottom: 25px;
+      color: #000;
+      font-family: "Flamenco", cursive;
+      font-size: 28px;
+    }
+
+    .profile-pic {
+      width: 150px; height: 150px;
+      border-radius: 50%;
+      border: 4px solid #000;
+      margin: 10px auto;
+      object-fit: cover;
+    }
+
+    .know-more {
+      margin-top: 20px; padding: 10px 20px;
+      background: #FFE4BE;
+      border: none; border-radius: 25px;
+      font-size: 16px; font-weight: bold;
+      cursor: pointer; transition: 0.3s;
+    }
+    .know-more:hover { background: #222; color: #ffde59; }
+
+    .highlight-box {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 12px 18px;
+      border-radius: 10px;
+      margin: 10px auto;
+      max-width: 400px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .highlight-box i { font-size: 28px; }
+
+    form {
+      display: flex; flex-direction: column; gap: 12px;
+      max-width: 350px; margin: auto; width: 100%;
+    }
+    form input, form textarea {
+      padding: 10px; border: none; border-radius: 6px;
+      outline: none; font-size: 14px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #ccc;
+    }
+    form button {
+      background: #C0C0C0; color: #222;
+      border: none; padding: 10px;
+      border-radius: 6px; font-weight: bold;
+      cursor: pointer; transition: 0.3s;
+    }
+    form button:hover { background: #222; color: #ffde59; }
+
+    footer {
+      background: rgba(34, 34, 34, 0.8);
+      text-align: center;
+      padding: 10px;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .email-link { margin-top: 15px; font-size: 16px; color: #000; font-weight: bold; }
+    .email-link a { color: #000; text-decoration: none; }
+    .email-link a:hover { color: #FF69B4; }
+  </style>
+</head>
+<body>
+  <!-- Particle Background -->
+  <canvas id="particles"></canvas>
+
+  <!-- Header -->
+  <header>
+    <h1>Panimalar's Portfolio</h1>
+    <nav>
+      <ul>
+        <li><a href="#" class="active" onclick="showSection('home', this)">Home</a></li>
+        <li><a href="#" onclick="showSection('about', this)">About</a></li>
+        <li><a href="#" onclick="showSection('skills', this)">Skills</a></li>
+        <li><a href="#" onclick="showSection('hobbies', this)">Hobbies</a></li>
+        <li><a href="#" onclick="showSection('certificates', this)">Certificates</a></li>
+        <li><a href="#" onclick="showSection('contact', this)">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Sections -->
+  <section id="home" class="active">
+    <img src="https://i.ibb.co/jvXF75gh/5b7c3a24f4827e9b1f1783eba2afd1d6.jpg" alt="Panimalar's Profile Picture" class="profile-pic">
+    <h2>S Panimalar</h2>
+    <p>BCA</p>
+    <button class="know-more" onclick="alert('Redirecting to About Section!'); showSection('about', document.querySelector('nav a[onclick*=&quot;about&quot;]'))">Know More</button>
+  </section>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I am done my schooling at <b>St. Joseph's Girls Higher Secondary School</b> in Arni.<br>
+       Currently,i am pursuing <b>BCA</b> 2nd year at <b>Arcot Sri Mahaalakshmi Women's College</b>.<br>
+        I am Passionate about programming and eager to learn new technologies.
+    </p>
+  </section>
+
+  <section id="skills">
+    <h2>My Skills</h2>
+    <div class="highlight-box"><i class="devicon-python-plain colored"></i> Python - Writing clean scripts and exploring automation.</div>
+    <div class="highlight-box"><i class="devicon-cplusplus-plain colored"></i> C++ - Building logic and solving problem-oriented challenges.</div>
+    <div class="highlight-box"><i class="devicon-html5-plain colored"></i> HTML - Creating structured and responsive web pages.</div>
+  </section>
+
+  <section id="hobbies">
+    <h2>My Hobbies</h2>
+    <div class="highlight-box">🎨 Drawing - Turning imagination into visual art.</div>
+    <div class="highlight-box">💃 Dancing - Enjoying rhythm and movement to stay active and energetic.</div>
+    <div class="highlight-box">👨‍🍳 Cooking - Experimenting with recipes and creating tasty dishes.</div>
+    <div class="highlight-box">🏸 Badminton - Staying fit and competitive through regular practice.</div>
+  </section>
+  
+  <section id="certificates">
+    <h2>My Certificates</h2>
+    <div class="highlight-box">Drawing Certificate received through a Talent Exam</div>
+    <div class="highlight-box">14th National Boscoree</div>
+    <div class="highlight-box">JAPAN KARATE DO SHITO-RYU OF INDIA</div>
+    <div class="highlight-box">Edunet - Front End Web Development</div>
+    <div class="highlight-box">Junior Grade Typewriting English</div>
+  </section>
+  
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form action="mailto:snowm480@gmail.com" method="post" enctype="text/plain" onsubmit="alert('Thank you! Your message will be sent.');">
+      <input type="text" placeholder="Your Name" name="name" required>
+      <input type="email" placeholder="Your Email" name="email" required>
+      <textarea rows="4" placeholder="Your Message" name="message"></textarea>
+      <button type="submit">Send</button>
+    </form>
+    <p class="email-link">📧 <a href="mailto:snowm480@gmail.com">snowm480@gmail.com</a></p>
+  </section>
+
+  <!-- Footer -->
+  <footer>© 2025 Panimalar. All Rights Reserved.</footer>
+
+  <script>
+    // Welcome alert
+    window.onload = function() { alert("Welcome to Panimalar's Portfolio!"); };
+
+    function showSection(id, element) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      document.querySelectorAll("nav a").forEach(link => link.classList.remove("active"));
+      element.classList.add("active");
+    }
+
+    // 🎇 Particles Effect
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    let particlesArray;
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    class Particle {
+      constructor(x, y, directionX, directionY, size, color) {
+        this.x = x; this.y = y;
+        this.directionX = directionX; this.directionY = directionY;
+        this.size = size; this.color = color;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+      }
+      update() {
+        if (this.x > canvas.width || this.x < 0) this.directionX = -this.directionX;
+        if (this.y > canvas.height || this.y < 0) this.directionY = -this.directionY;
+        this.x += this.directionX;
+        this.y += this.directionY;
+        this.draw();
+      }
+    }
+
+    function init() {
+      particlesArray = [];
+      let numberOfParticles = (canvas.height * canvas.width) / 9000;
+      for (let i = 0; i < numberOfParticles; i++) {
+        let size = (Math.random() * 3) + 1;
+        let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+        let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+        let directionX = (Math.random() * 0.4) - 0.2;
+        let directionY = (Math.random() * 0.4) - 0.2;
+        let color = "#ffffff";
+        particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+      }
+    }
+
+    function connect() {
+      for (let a = 0; a < particlesArray.length; a++) {
+        for (let b = a; b < particlesArray.length; b++) {
+          let dx = particlesArray[a].x - particlesArray[b].x;
+          let dy = particlesArray[a].y - particlesArray[b].y;
+          let distance = Math.sqrt(dx * dx + dy * dy);
+          if (distance < 120) {
+            ctx.strokeStyle = "rgba(255,255,255,0.2)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+            ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (let i = 0; i < particlesArray.length; i++) { particlesArray[i].update(); }
+      connect();
+    }
+
+    init();
+    animate();
+
+    window.addEventListener("resize", function() {
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+      init();
+    });
+  </script>
+</body>
+</html>
